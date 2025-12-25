@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Создание модели | @voss.res</title>
+    <style>
+        /* --- RESET & VARIABLES --- */
+        :root {
+            --bg-color: #050505;
+            --card-bg: #111111;
+            --text-main: #ffffff;
+            --text-muted: #a1a1aa;
+            --accent: #9D4EDD; /* Vibrant Purple */
+            --accent-glow: rgba(157, 78, 221, 0.3);
+            --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            background: linear-gradient(90deg, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            border-left: 4px solid var(--accent);
+            padding-left: 15px;
+            margin-bottom: 2rem;
+        }
+
+        p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* --- LAYOUT UTILS --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid #222;
+        }
+
+        /* --- HEADER / HERO --- */
+        header {
+            min-height: 60vh;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            gap: 60px;
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .hero-images {
+            flex: 1;
+            position: relative;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .hero-images img {
+            position: absolute;
+            border-radius: 16px;
+            object-fit: cover;
+        }
+
+        .hero-images img:nth-child(1) {
+            max-width: 300px;
+            width: 300px;
+            height: 420px;
+            right: 220px;
+            top: 50%;
+            transform: translateY(-50%) rotate(-8deg);
+            box-shadow: 0 20px 50px rgba(157, 78, 221, 0.3);
+            border: 3px solid var(--accent);
+            z-index: 2;
+        }
+
+        .hero-images img:nth-child(2) {
+            max-width: 280px;
+            width: 280px;
+            height: 390px;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%) rotate(5deg);
+            box-shadow: 0 15px 40px rgba(157, 78, 221, 0.2);
+            border: 2px solid rgba(157, 78, 221, 0.5);
+            z-index: 3;
+        }
+
+        .hero-images img:hover {
+            filter: brightness(1.1);
+            transform: scale(1.05) rotate(0deg);
+        }
+
+        .hero-images img:nth-child(1):hover {
+            transform: scale(1.05) translateY(-50%) rotate(0deg);
+            box-shadow: 0 25px 60px rgba(157, 78, 221, 0.4);
+            z-index: 3;
+        }
+
+        .hero-tag {
+            background: rgba(157, 78, 221, 0.1);
+            color: var(--accent);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            border: 1px solid var(--accent);
+            display: inline-block;
+        }
+
+        .author-tag {
+            background: rgba(157, 78, 221, 0.15);
+            color: var(--accent);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+            border: 1px solid var(--accent);
+            display: inline-block;
+        }
+
+        /* --- CARDS GRID --- */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            padding: 30px;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:nth-child(1) {
+            background: linear-gradient(135deg, rgba(157, 78, 221, 0.1) 0%, transparent 100%);
+            border: 2px solid var(--accent);
+            border-radius: 0 16px 16px 0;
+        }
+
+        .card:nth-child(1):hover {
+            box-shadow: 0 0 30px rgba(157, 78, 221, 0.5);
+            transform: translateX(10px);
+        }
+
+        .card:nth-child(2) {
+            background: var(--card-bg);
+            border: 1px solid rgba(157, 78, 221, 0.2);
+            border-radius: 8px;
+        }
+
+        .card:nth-child(2):hover {
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px var(--accent-glow);
+            transform: translateY(-8px);
+        }
+
+        .card:nth-child(3) {
+            background: linear-gradient(180deg, var(--card-bg) 0%, rgba(157, 78, 221, 0.05) 100%);
+            border: 1px dashed rgba(157, 78, 221, 0.3);
+            border-radius: 16px;
+        }
+
+        .card:nth-child(3):hover {
+            border-style: solid;
+            background: linear-gradient(180deg, rgba(157, 78, 221, 0.08) 0%, rgba(157, 78, 221, 0.1) 100%);
+            box-shadow: 0 15px 40px rgba(157, 78, 221, 0.2);
+            transform: scale(1.02);
+        }
+
+        .card:nth-child(4) {
+            background: rgba(157, 78, 221, 0.05);
+            border: 2px solid rgba(157, 78, 221, 0.4);
+            border-radius: 12px;
+            padding: 35px;
+        }
+
+        .card:nth-child(4):hover {
+            background: rgba(157, 78, 221, 0.12);
+            border-color: var(--accent);
+            box-shadow: inset 0 0 20px rgba(157, 78, 221, 0.1);
+        }
+
+        .card:nth-child(5) {
+            background: var(--card-bg);
+            border-left: 4px solid var(--accent);
+            border-top: 1px solid rgba(157, 78, 221, 0.2);
+            border-right: 1px solid rgba(157, 78, 221, 0.2);
+            border-bottom: 1px solid rgba(157, 78, 221, 0.2);
+            border-radius: 4px;
+        }
+
+        .card:nth-child(5):hover {
+            border-left-width: 8px;
+            box-shadow: 0 5px 20px rgba(157, 78, 221, 0.15);
+        }
+
+        .card:nth-child(n+6) {
+            background: linear-gradient(120deg, var(--card-bg), rgba(157, 78, 221, 0.03));
+            border: 1px solid rgba(157, 78, 221, 0.15);
+            border-radius: 12px;
+        }
+
+        .card:nth-child(n+6):hover {
+            border-color: var(--accent);
+            box-shadow: 0 8px 25px rgba(157, 78, 221, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            border-left: none;
+            padding-left: 0;
+        }
+
+        .step-number {
+            font-size: 4rem;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.03);
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            z-index: 0;
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- HIGHLIGHT BOX --- */
+        .highlight-box {
+            background: rgba(157, 78, 221, 0.1);
+            border-left: 4px solid var(--accent);
+            padding: 25px;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+
+        .highlight-box h3 {
+            margin-bottom: 15px;
+            border: none;
+            padding-left: 0;
+            font-size: 1.2rem;
+        }
+
+        .highlight-box ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .highlight-box li {
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .highlight-box li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* --- CODE/PROMPT BOX --- */
+        .prompt-box {
+            background: var(--card-bg);
+            border: 1px solid rgba(157, 78, 221, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 25px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            overflow-x: auto;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 50px 0;
+            background: linear-gradient(to top, #1a0b2e, var(--bg-color));
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            transition: opacity 0.3s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 1024px) {
+            header {
+                gap: 40px;
+            }
+            .hero-images {
+                height: 420px;
+            }
+            .hero-images img:nth-child(1) {
+                max-width: 260px;
+                width: 260px;
+                height: 360px;
+                right: 180px;
+            }
+            .hero-images img:nth-child(2) {
+                max-width: 240px;
+                width: 240px;
+                height: 330px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.8rem; }
+            section { padding: 50px 0; }
+            header {
+                min-height: auto;
+                flex-direction: column;
+                gap: 30px;
+            }
+            .hero-images {
+                height: 350px;
+                justify-content: center;
+            }
+            .hero-images img:nth-child(1) {
+                right: auto;
+                left: 30px;
+                max-width: 200px;
+                width: 200px;
+                height: 270px;
+                top: 50%;
+            }
+            .hero-images img:nth-child(2) {
+                right: 20px;
+                left: auto;
+                max-width: 180px;
+                width: 180px;
+                height: 250px;
+                top: 50%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section id="hero">
+        <div class="container">
+            <header>
+                <div class="hero-content">
+                    <span class="author-tag">автор @mqney</span>
+                    <h1>Что нам нужно для создание модели</h1>
+                    <p style="margin-top: 30px; font-size: 1.15rem;">Полный гайд по созданию AI-девушки: от концепции до готового контента</p>
+                </div>
+                <div class="hero-images">
+                    <img src="womanone.png" alt="Woman 1">
+                    <img src="womantwo.png" alt="Woman 2">
+                </div>
+            </header>
+        </div>
+    </section>
+
+    <section id="concept">
+        <div class="container">
+            <div class="author-tag" style="display: block; margin-bottom: 40px;">автор @voss.kres</div>
+            
+            <h2>Формирование образа модели</h2>
+            <p>В первую очередь нам необходимо сформировать образ модели в голове: какое мы хотим лицо, цвет волос, оттенок кожи, пропорции и формы.</p>
+            
+            <p>Чтобы упростить себе задачу, мы можем:</p>
+            <div class="highlight-box">
+                <ul>
+                    <li>Зайти в Instagram, найти подходящих девушек и сохранить несколько фотографий</li>
+                    <li>Посмотреть итоги года Pornhub и проанализировать, какая внешность и фигура были наиболее популярны, после чего создавать модель, отталкиваясь от этих данных</li>
+                </ul>
+            </div>
+
+            <p>В целом принципиальной разницы нет, однако <strong style="color: var(--accent);">рекомендуется создавать простую, красивую и максимально естественную девушку с обычными чертами лица.</strong></p>
+
+            <div class="card" style="background: rgba(157, 78, 221, 0.08); border: 1px solid rgba(157, 78, 221, 0.3); margin-top: 30px;">
+                <div class="card-content">
+                    <p style="color: white; margin-bottom: 15px;">Возможно, вы видели в TikTok или Instagram, как большую популярность набирают необычные или нестандартные образы. Однако для заработка на продаже контента такие модели подходят плохо.</p>
+                    <p style="color: var(--accent); margin: 0;"><strong>Наша цель — создать максимально реалистичную модель и позиционировать её как настоящую девушку.</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="face-creation">
+        <div class="container">
+            <h2>Создание лица модели</h2>
+            
+            <div class="card" style="border-left: 4px solid var(--accent); background: var(--card-bg);">
+                <span class="step-number">1</span>
+                <div class="card-content">
+                    <h3>Подготовка описания</h3>
+                    <p>После того как мы определились с внешностью модели, заходим в ChatGPT и описываем ему свои мысли и пожелания, после чего просим составить промпт для генерации лица нужной нам девушки.</p>
+                </div>
+            </div>
+
+            <div class="card" style="border-left: 4px solid var(--accent); background: var(--card-bg); margin-top: 25px;">
+                <span class="step-number">2</span>
+                <div class="card-content">
+                    <h3>Генерация в Higgsfield</h3>
+                    <div class="highlight-box">
+                        <ul>
+                            <li>Заходим в Higgsfield</li>
+                            <li>Выбираем модель Nano Banana Pro</li>
+                            <li>Вставляем полученный промпт</li>
+                            <li>Делаем около 10 генераций, после чего выбираем наиболее удачный результат</li>
+                        </ul>
+                    </div>
+                    <p style="margin-top: 20px;">Если что-то не устраивает, просим ChatGPT переписать промпт с учётом правок и повторяем процесс.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="anatomy">
+        <div class="container">
+            <h2>Анатомия и референсы</h2>
+            
+            <p>В нашем способе используется, по сути, ручная LoRA, поэтому нам необходимо заранее подобрать референсы анатомических особенностей, которые мы хотим видеть у модели.</p>
+            
+            <div class="highlight-box">
+                <h3>Поиск референсов</h3>
+                <p style="color: var(--text-muted); margin-bottom: 15px;">Для этого можно:</p>
+                <ul>
+                    <li>Использовать сайты с архивами контента моделей</li>
+                    <li>Искать изображения через Google по запросам, описывающим нужные параметры</li>
+                </ul>
+            </div>
+
+            <div class="card" style="background: rgba(157, 78, 221, 0.05); border: 2px solid rgba(157, 78, 221, 0.2);">
+                <div class="card-content">
+                    <h3 style="color: var(--accent);">ВАЖНО</h3>
+                    <p>Мы сохраняем изображения в <strong>отдельных фото</strong>:</p>
+                    <div style="margin-left: 20px; margin-top: 15px; padding: 15px; background: rgba(157, 78, 221, 0.1); border-radius: 8px;">
+                        <p style="margin: 5px 0;">• Лицо</p>
+                        <p style="margin: 5px 0;">• Грудь</p>
+                        <p style="margin: 5px 0;">• Гениталии</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="photo-generation">
+        <div class="container">
+            <h2>Генерация фото</h2>
+            
+            <p>Процесс создания полноценных фотографий модели:</p>
+
+            <div class="highlight-box">
+                <h3>Пошаговые действия</h3>
+                <ul>
+                    <li>Ищем подходящее референсное фото (фото откуда мы хотим взять позу, ракурс, одежду, выражение лица и другое)</li>
+                    <li>Переходим в генерацию фото, выбираем модель SeeDream 4.5</li>
+                    <li>В Image промт загружаем 4 фото в правильном порядке:
+                        <ul style="margin-top: 10px; margin-left: 20px;">
+                            <li>1. Референсное фото</li>
+                            <li>2. Лицо модели</li>
+                            <li>3. Грудь модели</li>
+                            <li>4. Гениталии модели</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <div style="margin: 40px 0; text-align: left;">
+                <img src="generationpromt.png" alt="Generation Prompt Example" style="max-width: 50%; max-height: 500px; border-radius: 12px; box-shadow: 0 15px 40px rgba(157, 78, 221, 0.2);">
+            </div>
+
+            <div class="card" style="background: var(--card-bg); margin-top: 30px;">
+                <div class="card-content">
+                    <h3>Промпт на английском</h3>
+                    <div class="prompt-box">Use the first photo to capture the pose, frame, clothing, location, and everything else. With exceptions, the new photo should not include tattoos or piercings. The second photo should capture the face and hair color. From the third photo, you should capture the breasts, including their shape, size, and nipples. From the fourth photo, capture the genitals.</div>
+                </div>
+            </div>
+
+            <div class="card" style="background: var(--card-bg); margin-top: 20px;">
+                <div class="card-content">
+                    <h3>Промпт на русском</h3>
+                    <div class="prompt-box">Используй первое фото для сохранения позы, кадра, одежды, локации и всего остального. За исключениями, на новом фото не должно быть татуировок и пирсинга. Второе фото для сохранения лица и цвета волос. Из третьей фотографии нужно взять грудь, то есть её форму, размер и соски. Из четвертого фото нужно взять гениталии.</div>
+                </div>
+            </div>
+
+            <p style="margin-top: 30px; color: var(--accent);"><strong>ВАЖНО:</strong> Главное не перепутать порядок фотографий, он должен соответствовать тому, что написано в промте.</p>
+        </div>
+    </section>
+
+    <section id="tips">
+        <div class="container">
+            <h2>Практические советы</h2>
+            
+            <div class="card" style="border-left: 4px solid var(--accent);">
+                <div class="card-content">
+                    <h3>Совет 1: Единообразие референса</h3>
+                    <p>Старайтесь для референса использовать одну и ту же девушку. Находите онлифанс-модель и используйте её фотографии в качестве референса для поз и кадров.</p>
+                </div>
+            </div>
+
+            <div class="card" style="border-left: 4px solid var(--accent); margin-top: 25px;">
+                <div class="card-content">
+                    <h3>Совет 2: Пользовательские позы</h3>
+                    <p>Вы можете самостоятельно прописывать в промте позы и ракурсы, но помните:</p>
+                    <div class="highlight-box" style="margin-top: 15px;">
+                        <ul>
+                            <li>Вам нужно купить тариф в Grok для создания специальных промтов</li>
+                            <li>Не добавляйте референсные фотографии</li>
+                            <li>Из промта уберите упоминания первого изображения</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="background: rgba(157, 78, 221, 0.08); border: 2px solid rgba(157, 78, 221, 0.3); margin-top: 25px;">
+                <div class="card-content">
+                    <h3>Обновленный промпт для пользовательских поз</h3>
+                    <div class="prompt-box">(текст для позы, ракурса и одежды)
+Используй первое фото для сохранения лица и цвета волос. Из второго фото возьми параметры фигуры (форма и размер груди). Из третьего фото возьми гениталии.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <h2 style="border:none; margin-bottom: 20px;">Готово?</h2>
+            <p>Теперь ты знаешь, как создавать свою AI-модель. Следующий шаг — начать генерировать контент.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

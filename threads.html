@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контент и Трафик через Threads | @voss.res</title>
+    <style>
+        /* --- RESET & VARIABLES --- */
+        :root {
+            --bg-color: #050505;
+            --card-bg: #111111;
+            --text-main: #ffffff;
+            --text-muted: #a1a1aa;
+            --accent: #9D4EDD; /* Vibrant Purple */
+            --accent-glow: rgba(157, 78, 221, 0.3);
+            --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            background: linear-gradient(90deg, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            border-left: 4px solid var(--accent);
+            padding-left: 15px;
+            margin-bottom: 2rem;
+        }
+
+        p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .highlight {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* --- LAYOUT UTILS --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid #222;
+        }
+
+        /* --- HERO FULLWIDTH --- */
+        .hero-fullwidth {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 100px 0;
+        }
+
+        .hero-background {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 0%, rgba(157, 78, 221, 0.15) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .hero-content-wrapper {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+        }
+
+        .hero-header-minimal {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+        }
+
+        .hero-tag-minimal {
+            background: rgba(157, 78, 221, 0.1);
+            color: var(--accent);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            margin-bottom: 40px;
+            border: 1px solid var(--accent);
+            display: inline-block;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .hero-title-dramatic {
+            font-size: 0;
+            margin: 0 0 25px 0;
+            line-height: 1.1;
+        }
+
+        .dramatic-line {
+            display: block;
+            font-size: 4.5rem;
+            font-weight: 400;
+            color: white;
+            letter-spacing: -0.03em;
+            margin-bottom: 5px;
+        }
+
+        .dramatic-highlight {
+            display: block;
+            font-size: 5.5rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--accent), #ff006e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.03em;
+        }
+
+        .hero-tagline {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin: 35px 0 40px 0;
+            max-width: 700px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .hero-divider {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            margin: 30px 0;
+            box-shadow: 0 0 20px rgba(157, 78, 221, 0.3);
+        }
+
+        .hero-metrics {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .metric {
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--accent), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+
+        .metric-label {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+        }
+
+        /* --- CARDS GRID --- */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid #222;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px var(--accent-glow);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            font-size: 1.25rem;
+        }
+
+        .card p {
+            margin-bottom: 0;
+        }
+
+        /* --- COMPARISON TABLE --- */
+        .comparison-box {
+            background: var(--card-bg);
+            border: 1px solid rgba(157, 78, 221, 0.3);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+
+        .comparison-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+            align-items: center;
+        }
+
+        .comparison-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .comparison-label {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .comparison-value {
+            font-size: 1.5rem;
+            color: white;
+            font-weight: 700;
+        }
+
+        /* --- TIMELINE / STEPS --- */
+        .timeline {
+            position: relative;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(157, 78, 221, 0.1);
+        }
+
+        .timeline-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .timeline-number {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--accent);
+            min-width: 60px;
+        }
+
+        .timeline-content h4 {
+            color: white;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .timeline-content p {
+            margin-bottom: 0;
+            font-size: 0.95rem;
+        }
+
+        /* --- FORBIDDEN / WARNING BOX --- */
+        .warning-section {
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.08) 0%, rgba(157, 78, 221, 0.04) 100%);
+            border: 2px solid rgba(255, 0, 110, 0.3);
+            padding: 40px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+        }
+
+        .warning-section h3 {
+            color: #ff006e;
+            margin-bottom: 25px;
+        }
+
+        .warning-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .warning-item {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 0, 110, 0.2);
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .warning-item h4 {
+            color: #ff006e;
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+
+        .warning-item ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .warning-item li {
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+            font-size: 0.9rem;
+        }
+
+        .warning-item li:before {
+            content: "✗";
+            position: absolute;
+            left: 0;
+            color: #ff006e;
+            font-weight: bold;
+        }
+
+        /* --- WORKS SECTION --- */
+        .works-section {
+            background: linear-gradient(135deg, rgba(157, 78, 221, 0.08) 0%, rgba(157, 78, 221, 0.02) 100%);
+            border: 1px solid rgba(157, 78, 221, 0.3);
+            padding: 40px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+        }
+
+        .works-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .works-item {
+            background: var(--card-bg);
+            border: 1px solid rgba(157, 78, 221, 0.2);
+            padding: 25px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .works-item:hover {
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px var(--accent-glow);
+        }
+
+        .works-item h4 {
+            color: var(--accent);
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .works-item p {
+            margin-bottom: 0;
+            font-size: 0.9rem;
+        }
+
+        /* --- AUDIENCE BOX --- */
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .audience-item {
+            background: linear-gradient(135deg, rgba(157, 78, 221, 0.08) 0%, rgba(157, 78, 221, 0.02) 100%);
+            border: 1px solid rgba(157, 78, 221, 0.25);
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .audience-item h4 {
+            color: var(--accent);
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .audience-item ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .audience-item li {
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+            font-size: 0.9rem;
+        }
+
+        .audience-item li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* --- CONCLUSION BOX --- */
+        .conclusion-box {
+            background: linear-gradient(135deg, rgba(157, 78, 221, 0.15) 0%, rgba(157, 78, 221, 0.05) 100%);
+            border: 2px solid rgba(157, 78, 221, 0.3);
+            padding: 50px 40px;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .conclusion-box h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .conclusion-box ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .conclusion-box li {
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .conclusion-box li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 50px 0;
+            background: linear-gradient(to top, #1a0b2e, var(--bg-color));
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.8rem; }
+            section { padding: 50px 0; }
+            
+            .dramatic-line {
+                font-size: 3rem;
+            }
+
+            .dramatic-highlight {
+                font-size: 3.5rem;
+            }
+
+            .hero-metrics {
+                gap: 40px;
+            }
+
+            .metric-value {
+                font-size: 2.2rem;
+            }
+
+            .comparison-item {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .hero-fullwidth {
+                min-height: auto;
+                padding: 80px 0;
+            }
+
+            .audience-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section id="hero" class="hero-fullwidth">
+        <div class="hero-background"></div>
+        <div class="hero-content-wrapper">
+            <div class="container">
+                <header class="hero-header-minimal">
+                    <div class="hero-tag-minimal">@voss.res</div>
+                    
+                    <h1 class="hero-title-dramatic">
+                        <span class="dramatic-line">Трафик из</span>
+                        <span class="dramatic-highlight">Threads</span>
+                    </h1>
+
+                    <p class="hero-tagline">Органический трафик без рекламы. Охваты с первого дня. Продажи сразу же.</p>
+
+                    <div class="hero-divider"></div>
+
+                    <div class="hero-metrics">
+                        <div class="metric">
+                            <div class="metric-value">∞</div>
+                            <div class="metric-label">Бесплатно</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">День 1</div>
+                            <div class="metric-label">Первые охваты</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">+3x</div>
+                            <div class="metric-label">Vs Instagram</div>
+                        </div>
+                    </div>
+                </header>
+            </div>
+        </div>
+    </section>
+
+    <section id="why-threads">
+        <div class="container">
+            <h2>Почему именно Threads</h2>
+            <div class="comparison-box">
+                <div class="comparison-item">
+                    <div>
+                        <div class="comparison-label">Instagram</div>
+                        <div class="comparison-value">Красивая витрина</div>
+                        <p style="margin-top: 10px; font-size: 0.95rem;">3-4 поста в неделю</p>
+                    </div>
+                    <div>
+                        <div class="comparison-label">Threads</div>
+                        <div class="comparison-value">Живой трафик</div>
+                        <p style="margin-top: 10px; font-size: 0.95rem;">Охваты и продажи (1-7 постов в день)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="border: 1px solid var(--accent);">
+                <div style="position: relative; z-index: 1;">
+                    <h3 style="color: var(--accent); margin-bottom: 15px;">Главное отличие</h3>
+                    <p>Instagram — это просто красивая витрина, где ты выкладываешь фото 3-4 раза в неделю. А весь реальный трафик, все охваты, все лайки, все подписки и весь интерес — это всё идёт из Threads.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-threads-work">
+        <div class="container">
+            <h2>Как работает Threads</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-number">1</div>
+                    <div class="timeline-content">
+                        <h4>Создаёшь аккаунт</h4>
+                        <p>Регистрируешься на платформе и добавляешь качественное фото профиля.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">2</div>
+                    <div class="timeline-content">
+                        <h4>1 пост в день</h4>
+                        <p>Начинаешь публиковать контент. Да, всё просто — один пост в день для начала.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">3</div>
+                    <div class="timeline-content">
+                        <h4>Охваты приходят</h4>
+                        <p>Если ты делаешь всё правильно, охваты начинаются уже с первого дня! У меня есть аккаунты с 300.000+ охвата в сутки.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">4</div>
+                    <div class="timeline-content">
+                        <h4>Ты получаешь выжимку</h4>
+                        <p>В этом уроке я дам тебе то, что действительно продвигает и работает. Я сам сделал кучу ошибок и понял, что работает.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="forbidden">
+        <div class="container">
+            <h2>Что запрещено</h2>
+            <p>Важно не облажаться в первые дни. Вот за что можно сразу получить бан:</p>
+            
+            <div class="warning-section">
+                <h3>⚠ Запрещённые действия</h3>
+                <div class="warning-items">
+                    <div class="warning-item">
+                        <h4>Запрещённые фото</h4>
+                        <ul>
+                            <li>Фото в нижнем белье</li>
+                            <li>Фото попы</li>
+                            <li>Фото на кровати</li>
+                            <li>Сексуальные позы</li>
+                        </ul>
+                    </div>
+
+                    <div class="warning-item">
+                        <h4>Запрещённый контент</h4>
+                        <ul>
+                            <li>Намёки в тексте</li>
+                            <li>Спам в комментах</li>
+                        </ul>
+                    </div>
+
+                    <div class="warning-item">
+                        <h4>Ссылки</h4>
+                        <ul>
+                            <li>Добавление ссылки в первые 7-14 дней</li>
+                            <li>Ссылка на Fanvue напрямую</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 style="color: white;">Почему это запрещено?</h3>
+                <p style="margin-bottom: 0;">Это всё запрещено на Threads. Здесь другой подход. Мы действуем умнее, осторожнее и получаем результаты, которые держатся долго.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="what-works">
+        <div class="container">
+            <h2>Что работает</h2>
+            
+            <div class="works-section">
+                <h3 style="color: white; margin-bottom: 30px; border: none; padding-left: 0; text-align: center;">Оформление фото</h3>
+                <div class="works-items">
+                    <div class="works-item">
+                        <h4>Селфи девушки</h4>
+                        <p>Хорошо видно лицо + грудь и обязательно в одежде</p>
+                    </div>
+
+                    <div class="works-item">
+                        <h4>Повседневная одежда</h4>
+                        <p>Топ, футболка, спортивка</p>
+                    </div>
+
+                    <div class="works-item">
+                        <h4>Естественный фон</h4>
+                        <p>Улица, машина, балкон, квартира</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="works-section">
+                <h3 style="color: white; margin-bottom: 30px; border: none; padding-left: 0; text-align: center;">Текст поста</h3>
+                <div class="works-items">
+                    <div class="works-item">
+                        <h4>Примеры текстов</h4>
+                        <p>"I love long walks at sunset. Do you prefer sunrise or sunset?"</p>
+                        <p style="margin-top: 15px;">"I've never tried tennis, but I really want to. Would you teach me?"</p>
+                    </div>
+
+                    <div class="works-item">
+                        <h4>Стиль</h4>
+                        <p>Простой, лёгкий, от девушки. В посте можно использовать вопрос для вовлечения.</p>
+                    </div>
+
+                    <div class="works-item">
+                        <h4>Больше примеров</h4>
+                        <p>В телеграм (Урок 5) ты найдёшь полный набор примеров и шаблонов для постов.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="schedule">
+        <div class="container">
+            <h2>Расписание публикаций</h2>
+            <p>Мы не спешим. Каждый день — по шагу вверх. Вот структура:</p>
+
+            <div class="grid-container" style="margin-bottom: 40px;">
+                <div class="card">
+                    <h3>День 1</h3>
+                    <p>1 пост</p>
+                </div>
+                <div class="card">
+                    <h3>День 2</h3>
+                    <p>2 поста</p>
+                </div>
+                <div class="card">
+                    <h3>День 3</h3>
+                    <p>3 поста</p>
+                </div>
+                <div class="card">
+                    <h3>Неделя 1-4</h3>
+                    <p>По 3 поста в день</p>
+                </div>
+                <div class="card">
+                    <h3>Неделя 5+</h3>
+                    <p>До 5 постов в день</p>
+                </div>
+                <div class="card">
+                    <h3>Максимум</h3>
+                    <p>7 постов в день</p>
+                </div>
+            </div>
+
+            <div class="card" style="border: 1px solid var(--accent);">
+                <h3 style="color: var(--accent); margin-bottom: 20px;">Распределение времени</h3>
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li style="color: var(--text-muted); margin-bottom: 15px; padding-left: 25px; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--accent); font-weight: bold;">•</span>
+                        1 пост утром
+                    </li>
+                    <li style="color: var(--text-muted); margin-bottom: 15px; padding-left: 25px; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--accent); font-weight: bold;">•</span>
+                        1 пост днём
+                    </li>
+                    <li style="color: var(--text-muted); padding-left: 25px; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--accent); font-weight: bold;">•</span>
+                        1 пост вечером
+                    </li>
+                </ul>
+                <p style="margin-top: 25px; margin-bottom: 0; font-size: 0.95rem; color: var(--text-muted);"><strong style="color: white;">Если ты в Европе:</strong> обязательно постить после 18:00, потому что в США в это время начинается активность.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="links-section">
+        <div class="container">
+            <h2>Ссылки: как это работает</h2>
+            
+            <div class="comparison-box">
+                <div class="comparison-item">
+                    <div>
+                        <div class="comparison-label">Первые 7-14 дней</div>
+                        <div class="comparison-value" style="color: #ff006e;">Никаких ссылок</div>
+                        <p style="margin-top: 10px; font-size: 0.9rem; color: var(--text-muted);">Даже в био. Даже на Instagram. Ждём.</p>
+                    </div>
+                    <div>
+                        <div class="comparison-label">Когда можно ставить</div>
+                        <div class="comparison-value" style="color: var(--accent);">7-14 дней</div>
+                        <p style="margin-top: 10px; font-size: 0.9rem; color: var(--text-muted);">Через 7-10 дней если охваты хорошие, или через 14 дней если слабые</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-container" style="margin-top: 40px; margin-bottom: 40px;">
+                <div class="card">
+                    <h3>Linktree</h3>
+                    <p>Популярный сервис для организации ссылок. Простой интерфейс, хорошо работает.</p>
+                </div>
+                <div class="card">
+                    <h3>Beacons.ai</h3>
+                    <p>Современная альтернатива Linktree. Больше функций и лучший дизайн.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 style="color: var(--accent); margin-bottom: 20px;">⚠ Важное правило</h3>
+                <p style="margin-bottom: 0;">Ты <strong>не можешь</strong> ставить ссылку напрямую на Fanvue. Instagram и Threads это отслеживают и банят. Поэтому нужна ссылка-прокладка — это сервис, который маскирует твою ссылку. Выбираем сервис и вставляем туда нашу ссылку на Fanvue. После сервис даст вам новую ссылку и её мы вставляем в шапке профиля.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="audience">
+        <div class="container">
+            <h2>Кто наша аудитория</h2>
+            
+            <div class="audience-grid">
+                <div class="audience-item">
+                    <h4>Возраст</h4>
+                    <ul>
+                        <li>Мужчины 30-55 лет</li>
+                    </ul>
+                </div>
+
+                <div class="audience-item">
+                    <h4>Потребности</h4>
+                    <ul>
+                        <li>Хотят живого общения</li>
+                    </ul>
+                </div>
+
+                <div class="audience-item">
+                    <h4>География</h4>
+                    <ul>
+                        <li>США, Канада, UK, Германия</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="margin-top: 40px;">
+                <div class="card">
+                    <h3 style="color: var(--accent); margin-bottom: 20px;">Характер аудитории</h3>
+                    <ul style="list-style: none; padding: 0; margin: 0;">
+                        <li style="color: var(--text-muted); margin-bottom: 12px; padding-left: 25px; position: relative;">
+                            <span style="position: absolute; left: 0; color: var(--accent); font-weight: bold;">✓</span>
+                            Одинокие, эмоциональные
+                        </li>
+                        <li style="color: var(--text-muted); margin-bottom: 12px; padding-left: 25px; position: relative;">
+                            <span style="position: absolute; left: 0; color: var(--accent); font-weight: bold;">✓</span>
+                            Любят естественных девушек
+                        </li>
+                        <li style="color: var(--text-muted); margin-bottom: 12px; padding-left: 25px; position: relative;">
+                            <span style="position: absolute; left: 0; color: var(--accent); font-weight: bold;">✓</span>
+                            Не переносят агрессивную подачу
+                        </li>
+                        <li style="color: var(--text-muted); padding-left: 25px; position: relative;">
+                            <span style="position: absolute; left: 0; color: var(--accent); font-weight: bold;">✓</span>
+                            Хотят лёгкости, флирта, вдохновения, поддержки
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="card" style="margin-top: 30px; border: 1px solid var(--accent);">
+                    <h3 style="color: white; margin-bottom: 15px;">Как вести аккаунт</h3>
+                    <p style="margin-bottom: 0;">Мы ведём аккаунт так, будто это настоящая девушка. Без пафоса. Просто, тепло и красиво. Это создаёт доверие и вовлечение.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="conclusion">
+        <div class="container">
+            <div class="conclusion-box">
+                <h3>Это и есть вся инструкция</h3>
+                <ul>
+                    <li>Контент и трафик в Threads — это просто, если делать правильно</li>
+                    <li>Если ты будешь делать именно так — охваты начнутся уже в первые дни</li>
+                    <li>Дальше — только наращивать темп</li>
+                    <li>Threads даёт органику, бесплатный трафик без рекламы</li>
+                    <li>Органика = продажи. Прямая конверсия в доход</li>
+                </ul>
+                <p style="margin-top: 40px; font-size: 1rem; color: var(--text-muted);"><strong style="color: white;">Внимательно изучи урок 5 в телеграм!</strong> Там есть доп. информация и примеры постов.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <h2 style="border:none; margin-bottom: 10px;">Всё только начинается</h2>
+            <p>Threads — это твой основной источник трафика. Он работает каждый день, даёт охваты и приносит деньги.</p>
+            <p style="color: white; font-weight: bold;">Следуй плану. Делай по шагам. Результаты придут.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

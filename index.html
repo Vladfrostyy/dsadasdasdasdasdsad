@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Model Business | @voss.res</title>
+    <style>
+        /* --- RESET & VARIABLES --- */
+        :root {
+            --bg-color: #050505;
+            --card-bg: #111111;
+            --text-main: #ffffff;
+            --text-muted: #a1a1aa;
+            --accent: #9D4EDD; /* Vibrant Purple */
+            --accent-glow: rgba(157, 78, 221, 0.3);
+            --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            background: linear-gradient(90deg, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            border-left: 4px solid var(--accent);
+            padding-left: 15px;
+            margin-bottom: 2rem;
+        }
+
+        p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .highlight {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* --- LAYOUT UTILS --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid #222;
+        }
+
+        /* --- HEADER / HERO --- */
+        header {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            gap: 60px;
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .hero-image {
+            flex: 1;
+            max-width: 450px;
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(157, 78, 221, 0.2);
+            object-fit: cover;
+        }
+
+        .hero-tag {
+            background: rgba(157, 78, 221, 0.1);
+            color: var(--accent);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            border: 1px solid var(--accent);
+            display: inline-block;
+        }
+
+        .daily-routine {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid #222;
+            margin-bottom: 40px;
+        }
+
+        .daily-routine p {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .daily-routine ul {
+            list-style: none;
+            margin: 20px 0 30px 0;
+            padding: 0;
+        }
+
+        .daily-routine li {
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .daily-routine li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .faq-section {
+            background: rgba(157, 78, 221, 0.05);
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent);
+            margin-top: 30px;
+        }
+
+        .faq-section h4 {
+            color: var(--accent);
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .faq-section ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .faq-section li {
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+            font-size: 0.95rem;
+        }
+
+        .faq-section li:before {
+            content: "*";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        #help-section {
+            background: linear-gradient(180deg, #0a0a0a 0%, #050505 100%);
+            position: relative;
+        }
+
+        .help-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .help-title {
+            font-size: 2.2rem;
+            color: white;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .help-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 50px;
+        }
+
+        .help-items {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .help-item {
+            position: relative;
+            height: 200px;
+        }
+
+        .help-item-content {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(157, 78, 221, 0.08) 0%, rgba(157, 78, 221, 0.02) 100%);
+            border: 2px solid rgba(157, 78, 221, 0.4);
+            border-radius: 16px;
+            padding: 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .help-item-content::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--accent), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .help-item:hover .help-item-content {
+            border-color: var(--accent);
+            box-shadow: 0 20px 50px rgba(157, 78, 221, 0.25);
+            background: linear-gradient(135deg, rgba(157, 78, 221, 0.15) 0%, rgba(157, 78, 221, 0.05) 100%);
+            transform: translateY(-8px);
+        }
+
+        .help-item:hover .help-item-content::before {
+            opacity: 0.1;
+        }
+
+        .help-item-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--accent), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .help-item h4 {
+            color: white;
+            font-size: 1.15rem;
+            margin: 0;
+            font-weight: 600;
+            line-height: 1.4;
+            position: relative;
+            z-index: 1;
+        }
+
+        .help-footer {
+            background: var(--card-bg);
+            border: 1px solid rgba(157, 78, 221, 0.3);
+            padding: 45px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .help-footer p {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: white;
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .help-title {
+                font-size: 1.8rem;
+            }
+            .help-items {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .help-item {
+                height: 160px;
+            }
+            .help-item-number {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* --- CARDS GRID (STEPS) --- */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid #222;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px var(--accent-glow);
+        }
+
+        .step-number {
+            font-size: 4rem;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.03);
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            z-index: 0;
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- BENEFITS LIST --- */
+        #benefits {
+            background: #050505;
+        }
+
+        #benefits h2 {
+            text-align: center;
+            margin-bottom: 70px;
+            border: none;
+            padding-left: 0;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin-bottom: 60px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .benefit-item {
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+            padding: 30px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(157, 78, 221, 0.05) 0%, transparent 100%);
+            border: 1px solid rgba(157, 78, 221, 0.15);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .benefit-item::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--accent), transparent);
+            opacity: 0;
+            border-radius: 12px;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .benefit-item:hover {
+            border-color: var(--accent);
+            background: linear-gradient(135deg, rgba(157, 78, 221, 0.12) 0%, transparent 100%);
+            box-shadow: 0 10px 30px rgba(157, 78, 221, 0.15);
+        }
+
+        .benefit-item:hover::after {
+            opacity: 0.05;
+        }
+
+        .benefit-icon {
+            width: 60px;
+            height: 60px;
+            min-width: 60px;
+            background: linear-gradient(135deg, var(--accent), rgba(157, 78, 221, 0.7));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .benefit-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .benefit-item h3 {
+            font-size: 1.15rem;
+            color: white;
+            margin: 0 0 8px 0;
+            font-weight: 700;
+        }
+
+        .benefit-item p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .benefits-closing {
+            text-align: center;
+            background: linear-gradient(135deg, rgba(157, 78, 221, 0.15) 0%, rgba(157, 78, 221, 0.05) 100%);
+            border: 2px solid rgba(157, 78, 221, 0.3);
+            padding: 50px 40px;
+            border-radius: 16px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .benefits-closing p {
+            font-size: 1.25rem;
+            color: white;
+            margin: 0;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 768px) {
+            .benefits-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            .benefit-item {
+                padding: 20px;
+            }
+            .benefit-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 50px 0;
+            background: linear-gradient(to top, #1a0b2e, var(--bg-color));
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            transition: opacity 0.3s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.8rem; }
+            section { padding: 50px 0; }
+            header {
+                flex-direction: column;
+                gap: 30px;
+            }
+            .hero-image {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section id="hero">
+        <div class="container">
+            <header>
+                <div class="hero-content">
+                    <span class="hero-tag">@voss.res</span>
+                    <h1>Как устроена эта бизнес-модель?</h1>
+                    <p>Никакой теории и абстрактной воды. Все по шагам, по делу. <br>Здесь ты поймёшь, в чём суть, на чём зарабатывать деньги и почему это работает.</p>
+                    <div style="margin-top: 20px; padding: 20px; border-left: 2px solid var(--accent); background: rgba(255,255,255,0.05);">
+                        <h3 style="color:white; margin:0;">Что такое AI-девушка?</h3>
+                        <p style="margin: 10px 0 0 0;">Это не просто «фейк». Это цифровой персонаж, созданный с нуля. Как будто ты создаёшь героя в игре — только теперь он приносит тебе деньги.</p>
+                    </div>
+                </div>
+                <img src="Селфи - Ванная - Платье 1.png" alt="AI Model Example" class="hero-image">
+            </header>
+        </div>
+    </section>
+
+    <section id="model-structure">
+        <div class="container">
+            <h2>Как устроена сама модель</h2>
+            <div class="grid-container">
+                <div class="card">
+                    <span class="step-number">01</span>
+                    <div class="card-content">
+                        <h3>Создаёшь AI-девушку</h3>
+                        <p>С помощью нейросетей ты создаёшь одну или несколько моделей. Их внешний вид, вайб и стиль — твой выбор.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <span class="step-number">02</span>
+                    <div class="card-content">
+                        <h3>Ведёшь Instagram как «витрину»</h3>
+                        <p>Публикуешь там эстетичные фото, образ жизни, атмосферу. Инстаграм это как шоурум. Не продаёт, но вызывает интерес.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <span class="step-number">03</span>
+                    <div class="card-content">
+                        <h3>Весь трафик — из Threads, TikTok</h3>
+                        <p>Точка входа это Threads. Каждый день туда выкладываются посты (фото + подпись). Люди заходят, вовлекаются, комментируют, идят в Инсту и пишут в директ.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <span class="step-number">04</span>
+                    <div class="card-content">
+                        <h3>Переписка и продажа в Fanvue</h3>
+                        <p>Fanvue это как OnlyFans, только без обязательного 18+ и с удобным выводом денежных средств. Люди подписываются, получают доступ к контенту и начинают писать. Работают эстетика, флирт, близость, забота и вовлечённость.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <span class="step-number">05</span>
+                    <div class="card-content">
+                        <h3>Масштабирование и автоматизация</h3>
+                        <p>Ты можешь всё вести сам, либо собрать минимальную команду. Контент — через нейросети. Чаты — через операторов. Трафик с соц. сетей. Всё цифровое.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <span class="step-number">06</span>
+                    <div class="card-content">
+                        <h3>Результат — стабильный доход</h3>
+                        <p>Один подписчик может приносить от $10 до $50 в месяц. 100 подписчиков — посчитай сам. Это работает каждый день. Даже когда ты спишь.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="your-day">
+        <div class="container">
+            <h2>Как будет выглядеть твой день?</h2>
+            <div class="daily-routine">
+                <p>Ты просыпаешься, открываешь Threads, а там актив — комментарии, просмотры, лайки. Кто-то зашёл в Instagram, написал в директ. Ты отвечаешь. Один — подписался. Второй — купил контент. Весь день ты свободен.</p>
+                
+                <ul>
+                    <li>Никакой спешки. Только настройка, публикация, общение</li>
+                    <li>Можно совмещать с учёбой, работой, бизнесом</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="help-section">
+        <div class="container">
+            <div class="help-wrapper">
+                <h2 class="help-title">«А если я не умею вести переписку или писать посты?»</h2>
+                <p class="help-subtitle">Спокойно. В следующих папках ты получишь всё, что тебе нужно:</p>
+                
+                <div class="help-items">
+                    <div class="help-item">
+                        <div class="help-item-content">
+                            <div class="help-item-number">01</div>
+                            <h4>Полную пошаговую инструкцию</h4>
+                        </div>
+                    </div>
+                    <div class="help-item">
+                        <div class="help-item-content">
+                            <div class="help-item-number">02</div>
+                            <h4>Примеры постов</h4>
+                        </div>
+                    </div>
+                    <div class="help-item">
+                        <div class="help-item-content">
+                            <div class="help-item-number">03</div>
+                            <h4>Шаблоны для переписок</h4>
+                        </div>
+                    </div>
+                    <div class="help-item">
+                        <div class="help-item-content">
+                            <div class="help-item-number">04</div>
+                            <h4>Советы, как писать, чтобы покупали</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="help-footer">
+                    <p>Просто копируй, пробуй, тестируй. Ты не один. Я рядом — и всё покажу.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="example">
+        <div class="container">
+            <h2>Живой пример</h2>
+            <div class="card" style="border: 1px solid var(--accent);">
+                <div class="card-content">
+                    <p style="color: white; font-style: italic;">
+                        «Моя первая модель без Reels и без рекламы — собрала в Threads <span class="highlight">15.000 просмотров</span> и десятки лайков, комментов. С Threads перешли люди в instagram директ. Первый подписчик купил подписку за <span class="highlight">$9.99</span>, а также во время переписки скинул <span class="highlight">$39</span>! Я потратил 1 час — и заработал реальные деньги».
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="benefits">
+        <div class="container">
+            <h2>Почему это будущее?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-icon">✓</div>
+                    <div class="benefit-content">
+                        <h3>Без команды</h3>
+                        <p>Можно работать самостоятельно</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">✓</div>
+                    <div class="benefit-content">
+                        <h3>Нет физического товара</h3>
+                        <p>Только цифровой контент</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">✓</div>
+                    <div class="benefit-content">
+                        <h3>Не нужно твоё лицо</h3>
+                        <p>Полная анонимность</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">✓</div>
+                    <div class="benefit-content">
+                        <h3>Нет больших затрат</h3>
+                        <p>Минимальные инвестиции</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">✓</div>
+                    <div class="benefit-content">
+                        <h3>Только твоя система</h3>
+                        <p>Модель полностью твоя</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">✓</div>
+                    <div class="benefit-content">
+                        <h3>100% прибыли</h3>
+                        <p>Весь доход остаётся у тебя</p>
+                    </div>
+                </div>
+            </div>
+            <div class="benefits-closing">
+                <p>Это новый уровень цифрового продюсирования. Это будущее. И оно началось уже сейчас.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <h2 style="border:none; margin-bottom: 10px;">Дальше — по папкам</h2>
+            <p>В следующих папках я покажу:</p>
+            <ul style="list-style: none; color: var(--text-muted); margin-bottom: 30px;">
+                <li>* как создать свою модель</li>
+                <li>* как оформить Instagram и Threads</li>
+                <li>* как писать посты</li>
+                <li>* как вести переписку</li>
+                <li>* как начать зарабатывать</li>
+            </ul>
+            <p style="color: white; font-weight: bold;">Двигайся по шагам. Не спеши. Повторяй.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

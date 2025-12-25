@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok и X | @voss.res</title>
+    <style>
+        /* --- RESET & VARIABLES --- */
+        :root {
+            --bg-color: #050505;
+            --card-bg: #111111;
+            --text-main: #ffffff;
+            --text-muted: #a1a1aa;
+            --accent: #9D4EDD; /* Vibrant Purple */
+            --accent-glow: rgba(157, 78, 221, 0.3);
+            --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            background: linear-gradient(90deg, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            border-left: 4px solid var(--accent);
+            padding-left: 15px;
+            margin-bottom: 2rem;
+        }
+
+        p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .highlight {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* --- LAYOUT UTILS --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid #222;
+        }
+
+        /* --- HEADER / HERO --- */
+        .hero-fullwidth {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 100px 0;
+        }
+
+        .hero-background {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 0%, rgba(157, 78, 221, 0.15) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .hero-content-wrapper {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+        }
+
+        .hero-header-minimal {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+        }
+
+        .hero-tag-minimal {
+            background: rgba(157, 78, 221, 0.1);
+            color: var(--accent);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            margin-bottom: 40px;
+            border: 1px solid var(--accent);
+            display: inline-block;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .hero-title-dramatic {
+            font-size: 0;
+            margin: 0 0 25px 0;
+            line-height: 1.1;
+        }
+
+        .dramatic-line {
+            display: block;
+            font-size: 4.5rem;
+            font-weight: 400;
+            color: white;
+            letter-spacing: -0.03em;
+            margin-bottom: 5px;
+        }
+
+        .dramatic-highlight {
+            display: block;
+            font-size: 5.5rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--accent), #ff006e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.03em;
+        }
+
+        .hero-tagline {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin: 35px 0 40px 0;
+            max-width: 600px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .hero-divider {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            margin: 30px 0;
+            box-shadow: 0 0 20px rgba(157, 78, 221, 0.3);
+        }
+
+        .hero-metrics {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .metric {
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--accent), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+
+        .metric-label {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+        }
+
+        header {
+            min-height: auto;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            gap: 60px;
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .hero-image {
+            flex: 1;
+            max-width: 450px;
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(157, 78, 221, 0.2);
+            object-fit: cover;
+        }
+
+        @media (max-width: 768px) {
+            .dramatic-line {
+                font-size: 3rem;
+            }
+
+            .dramatic-highlight {
+                font-size: 3.5rem;
+            }
+
+            .hero-metrics {
+                gap: 40px;
+            }
+
+            .metric-value {
+                font-size: 2.2rem;
+            }
+
+            .hero-tagline {
+                font-size: 1.1rem;
+            }
+
+            .hero-fullwidth {
+                min-height: auto;
+                padding: 80px 0;
+            }
+        }
+
+        .daily-routine {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid #222;
+            margin-bottom: 40px;
+        }
+
+        .daily-routine p {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .daily-routine ul {
+            list-style: none;
+            margin: 20px 0 30px 0;
+            padding: 0;
+        }
+
+        .daily-routine li {
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .daily-routine li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .faq-section {
+            background: rgba(157, 78, 221, 0.05);
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent);
+            margin-top: 30px;
+        }
+
+        .faq-section h4 {
+            color: var(--accent);
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .faq-section ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .faq-section li {
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+            font-size: 0.95rem;
+        }
+
+        .faq-section li:before {
+            content: "*";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        #help-section {
+            background: linear-gradient(180deg, #0a0a0a 0%, #050505 100%);
+            position: relative;
+        }
+
+        .help-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .help-title {
+            font-size: 2.2rem;
+            color: white;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .help-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 50px;
+        }
+
+        .help-items {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .help-item {
+            position: relative;
+            height: 200px;
+        }
+
+        .help-item-content {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(157, 78, 221, 0.08) 0%, rgba(157, 78, 221, 0.02) 100%);
+            border: 2px solid rgba(157, 78, 221, 0.4);
+            border-radius: 16px;
+            padding: 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .help-item-content::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--accent), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .help-item:hover .help-item-content {
+            border-color: var(--accent);
+            box-shadow: 0 20px 50px rgba(157, 78, 221, 0.25);
+            background: linear-gradient(135deg, rgba(157, 78, 221, 0.15) 0%, rgba(157, 78, 221, 0.05) 100%);
+            transform: translateY(-8px);
+        }
+
+        .help-item:hover .help-item-content::before {
+            opacity: 0.1;
+        }
+
+        .help-item-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--accent), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .help-item h4 {
+            color: white;
+            font-size: 1.15rem;
+            margin: 0;
+            font-weight: 600;
+            line-height: 1.4;
+            position: relative;
+            z-index: 1;
+        }
+
+        .help-footer {
+            background: var(--card-bg);
+            border: 1px solid rgba(157, 78, 221, 0.3);
+            padding: 45px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .help-footer p {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: white;
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .help-title {
+                font-size: 1.8rem;
+            }
+            .help-items {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .help-item {
+                height: 160px;
+            }
+            .help-item-number {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* --- CARDS GRID (STEPS) --- */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid #222;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px var(--accent-glow);
+        }
+
+        .step-number {
+            font-size: 4rem;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.03);
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            z-index: 0;
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- BENEFITS LIST --- */
+        #benefits {
+            background: #050505;
+        }
+
+        #benefits h2 {
+            text-align: center;
+            margin-bottom: 70px;
+            border: none;
+            padding-left: 0;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin-bottom: 60px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .benefit-item {
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+            padding: 30px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(157, 78, 221, 0.05) 0%, transparent 100%);
+            border: 1px solid rgba(157, 78, 221, 0.15);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .benefit-item::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--accent), transparent);
+            opacity: 0;
+            border-radius: 12px;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .benefit-item:hover {
+            border-color: var(--accent);
+            background: linear-gradient(135deg, rgba(157, 78, 221, 0.12) 0%, transparent 100%);
+            box-shadow: 0 10px 30px rgba(157, 78, 221, 0.15);
+        }
+
+        .benefit-item:hover::after {
+            opacity: 0.05;
+        }
+
+        .benefit-icon {
+            width: 60px;
+            height: 60px;
+            min-width: 60px;
+            background: linear-gradient(135deg, var(--accent), rgba(157, 78, 221, 0.7));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .benefit-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .benefit-item h3 {
+            font-size: 1.15rem;
+            color: white;
+            margin: 0 0 8px 0;
+            font-weight: 700;
+        }
+
+        .benefit-item p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .benefits-closing {
+            text-align: center;
+            background: linear-gradient(135deg, rgba(157, 78, 221, 0.15) 0%, rgba(157, 78, 221, 0.05) 100%);
+            border: 2px solid rgba(157, 78, 221, 0.3);
+            padding: 50px 40px;
+            border-radius: 16px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .benefits-closing p {
+            font-size: 1.25rem;
+            color: white;
+            margin: 0;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 768px) {
+            .benefits-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            .benefit-item {
+                padding: 20px;
+            }
+            .benefit-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 50px 0;
+            background: linear-gradient(to top, #1a0b2e, var(--bg-color));
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            transition: opacity 0.3s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.8rem; }
+            section { padding: 50px 0; }
+            header {
+                flex-direction: column;
+                gap: 30px;
+            }
+            .hero-image {
+                max-width: 100%;
+            }
+        }
+
+        /* --- CUSTOM STYLES FOR THIS PAGE --- */
+        .platform-section {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid rgba(157, 78, 221, 0.3);
+            margin-bottom: 40px;
+        }
+
+        .platform-section h3 {
+            color: var(--accent);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .platform-section ol {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        .platform-section li {
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .platform-section li:before {
+            content: counter(list-item);
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, rgba(157, 78, 221, 0.1) 0%, rgba(157, 78, 221, 0.05) 100%);
+            border-left: 4px solid var(--accent);
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 30px;
+            margin-bottom: 30px;
+        }
+
+        .warning-box h4 {
+            color: var(--accent);
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .warning-box ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .warning-box li {
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+            font-size: 0.95rem;
+        }
+
+        .warning-box li:before {
+            content: "⚠";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        .funnel-diagram {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            margin: 60px 0;
+            align-items: center;
+        }
+
+        .funnel-stage {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .stage-card {
+            background: linear-gradient(135deg, rgba(157, 78, 221, 0.08) 0%, rgba(157, 78, 221, 0.02) 100%);
+            border: 2px solid rgba(157, 78, 221, 0.3);
+            border-radius: 16px;
+            padding: 35px 40px;
+            text-align: center;
+            min-width: 280px;
+            max-width: 320px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stage-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--accent), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .stage-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 20px 50px rgba(157, 78, 221, 0.25);
+            background: linear-gradient(135deg, rgba(157, 78, 221, 0.15) 0%, rgba(157, 78, 221, 0.05) 100%);
+            transform: translateY(-8px);
+        }
+
+        .stage-card:hover::before {
+            opacity: 0.1;
+        }
+
+        .stage-card.primary {
+            background: linear-gradient(135deg, rgba(157, 78, 221, 0.15) 0%, rgba(157, 78, 221, 0.05) 100%);
+            border-color: var(--accent);
+        }
+
+        .stage-card h3 {
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stage-card > p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stage-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stage-metric {
+            display: inline-block;
+            background: rgba(157, 78, 221, 0.15);
+            color: var(--accent);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 10px;
+            position: relative;
+            z-index: 1;
+            border: 1px solid rgba(157, 78, 221, 0.3);
+        }
+
+        .funnel-connector {
+            width: 3px;
+            height: 40px;
+            background: linear-gradient(180deg, var(--accent), rgba(157, 78, 221, 0.3));
+            margin: 0;
+            position: relative;
+            box-shadow: 0 0 20px rgba(157, 78, 221, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .stage-card {
+                min-width: 240px;
+                max-width: 280px;
+                padding: 25px 30px;
+            }
+
+            .stage-card h3 {
+                font-size: 1.1rem;
+            }
+
+            .stage-icon {
+                font-size: 2rem;
+            }
+        }
+
+        .key-principles {
+            background: linear-gradient(135deg, rgba(157, 78, 221, 0.15) 0%, rgba(157, 78, 221, 0.05) 100%);
+            border: 2px solid rgba(157, 78, 221, 0.3);
+            padding: 40px;
+            border-radius: 16px;
+            margin: 40px 0;
+        }
+
+        .key-principles h3 {
+            color: white;
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 15px;
+        }
+
+        .key-principles ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .key-principles li {
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            padding-left: 25px;
+            position: relative;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .key-principles li:before {
+            content: "🔑";
+            position: absolute;
+            left: 0;
+        }
+
+        .conclusion-box {
+            background: linear-gradient(135deg, rgba(157, 78, 221, 0.15) 0%, rgba(157, 78, 221, 0.05) 100%);
+            border: 2px solid rgba(157, 78, 221, 0.3);
+            padding: 40px;
+            border-radius: 16px;
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .conclusion-box h3 {
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .conclusion-box p {
+            font-size: 1.1rem;
+            color: white;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <section id="hero" class="hero-fullwidth">
+        <div class="hero-background"></div>
+        <div class="hero-content-wrapper">
+            <div class="container">
+                <header class="hero-header-minimal">
+                    <div class="hero-tag-minimal">@voss.res</div>
+                    
+                    <h1 class="hero-title-dramatic">
+                        <span class="dramatic-line">Трафик из</span>
+                        <span class="dramatic-highlight">TikTok + X</span>
+                    </h1>
+
+                    <p class="hero-tagline">Два источника. Один результат. Больше денег.</p>
+
+                    <div class="hero-divider"></div>
+
+                    <div class="hero-metrics">
+                        <div class="metric">
+                            <div class="metric-value">+3x</div>
+                            <div class="metric-label">Охват</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">15 мин</div>
+                            <div class="metric-label">В день</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">100%</div>
+                            <div class="metric-label">Копирование</div>
+                        </div>
+                    </div>
+                </header>
+            </div>
+        </div>
+    </section>
+
+    <section id="tiktok-strategy">
+        <div class="container">
+            <h2>TikTok: самый лёгкий вход</h2>
+            <div class="platform-section">
+                <h3>Создай аккаунт под свою AI-модель и загружай посты в формате каруселей и видео</h3>
+                <ol>
+                    <li><strong>Создай аккаунт под свою AI-модель</strong> — Сделай базовое оформление профиля с качественной фото профиля и био.</li>
+                    <li><strong>Загружай карусели из фото или короткие видео</strong> — Обучение в следующем уроке.</li>
+                    <li><strong>Поддерживай активность</strong> — Минимум 3 поста в день.</li>
+                </ol>
+                <p style="margin-top: 30px; font-size: 1rem; color: var(--text-muted);"><strong style="color: var(--accent);">Важно:</strong> Через 7 дней можно добавить ссылку на Instagram в био.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="x-rules">
+        <div class="container">
+            <h2>Правила для X (бывший Twitter)</h2>
+            <p>Работает по тем же правилам, что и Threads! Дублируй каждый пост из Threads в X.</p>
+            
+            <div class="warning-box">
+                <h4>⚠ Первые 7 дней — критически важно!</h4>
+                <ul>
+                    <li>Никаких комментариев другим людям</li>
+                    <li>Никакого спама</li>
+                    <li>Только постинг — и всё!</li>
+                </ul>
+                <p style="margin-top: 15px; font-size: 0.95rem;">Иначе быстро получишь теневой бан (просмотры упадут с 1000 до 10 — проверено лично).</p>
+            </div>
+
+            <div class="platform-section">
+                <h3>Постепенное наращивание</h3>
+                <p>Начинай с 1-2 постов в день → постепенно увеличь до 5-7. Каждый пост из Threads — дублируем в X с теми же заголовками, фото и форматом.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="key-success">
+        <div class="container">
+            <h2>Ключевые принципы успеха</h2>
+            <div class="key-principles">
+                <ul>
+                    <li>Лучше выкладывать мало, но каждый день, чем всё сразу</li>
+                    <li>Посты не должны быть слишком длинными — короткие, живые, эмоциональные фразы работают лучше</li>
+                    <li>Эти платформы — твои дополнительные витрины, они усиливают Instagram и Threads, а не заменяют их</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="funnel">
+        <div class="container">
+            <h2>Структура твоего трафика</h2>
+            
+            <div class="funnel-diagram">
+                <div class="funnel-stage">
+                    <div class="stage-card primary">
+                        <div class="stage-icon">📱</div>
+                        <h3>TikTok</h3>
+                        <p>Источник нового охвата</p>
+                        <span class="stage-metric">Максимум просмотров</span>
+                    </div>
+                </div>
+
+                <div class="funnel-connector"></div>
+
+                <div class="funnel-stage">
+                    <div class="stage-card">
+                        <div class="stage-icon">📸</div>
+                        <h3>Instagram</h3>
+                        <p>Витрина твоей модели</p>
+                        <span class="stage-metric">Качество & Доверие</span>
+                    </div>
+                </div>
+
+                <div class="funnel-connector"></div>
+
+                <div class="funnel-stage">
+                    <div class="stage-card">
+                        <div class="stage-icon">𝕏</div>
+                        <h3>X / Threads</h3>
+                        <p>Коммьюнити и активность</p>
+                        <span class="stage-metric">Дублирование контента</span>
+                    </div>
+                </div>
+
+                <div class="funnel-connector"></div>
+
+                <div class="funnel-stage">
+                    <div class="stage-card primary">
+                        <div class="stage-icon">💰</div>
+                        <h3>Fanvue / Telegram</h3>
+                        <p>Монетизация</p>
+                        <span class="stage-metric">Заработок</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="conclusion-box">
+                <h3>🔑 Главный вывод</h3>
+                <p>Всё, что ты выкладываешь в TikTok — должно вести к Instagram, а потом уже в Fanvue через bio и линк.</p>
+            </div>
+
+            <div class="conclusion-box" style="background: linear-gradient(135deg, rgba(157, 78, 221, 0.08) 0%, rgba(157, 78, 221, 0.02) 100%); border-color: rgba(157, 78, 221, 0.2);">
+                <h3 style="color: white;">📌 Экономия времени</h3>
+                <p>Эти платформы можно вести буквально 10-15 минут в день, просто копируя посты и фотографии.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="recommendation">
+        <div class="container">
+            <h2>Рекомендация: Начни правильно</h2>
+            <div class="daily-routine">
+                <p><strong style="color: var(--accent);">Не обязательно делать всё сразу.</strong></p>
+                <p>Лучше начни с Instagram и Threads. Когда появится свободное время — подключай TikTok и X, чтобы усиливать трафик.</p>
+                <p style="margin-bottom: 0; color: white;"><strong>Это позволит тебе сосредоточиться на качестве контента на основных платформах, а потом масштабировать через дополнительные каналы.</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <h2 style="border:none; margin-bottom: 10px;">Дальше — по шагам</h2>
+            <p>Вернись к основам:</p>
+            <ul style="list-style: none; color: var(--text-muted); margin-bottom: 30px;">
+                <li>* как создать свою модель</li>
+                <li>* как оформить Instagram и Threads</li>
+                <li>* как писать посты</li>
+                <li>* как вести переписку</li>
+                <li>* как начать зарабатывать</li>
+            </ul>
+            <p style="color: white; font-weight: bold;">Двигайся по шагам. Не спеши. Повторяй.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
