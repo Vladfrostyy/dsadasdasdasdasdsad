@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация и настройка Fanvue | @voss.kres</title>
+    <style>
+        /* --- RESET & VARIABLES --- */
+        :root {
+            --bg-color: #050505;
+            --card-bg: #111111;
+            --text-main: #ffffff;
+            --text-muted: #a1a1aa;
+            --accent: #9D4EDD; /* Vibrant Purple */
+            --accent-glow: rgba(157, 78, 221, 0.3);
+            --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            background: linear-gradient(90deg, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            border-left: 4px solid var(--accent);
+            padding-left: 15px;
+            margin-bottom: 2rem;
+        }
+
+        p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .highlight {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* --- LAYOUT UTILS --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid #222;
+        }
+
+        /* --- HERO FULLWIDTH --- */
+        .hero-fullwidth {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 100px 0;
+        }
+
+        .hero-background {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 0%, rgba(157, 78, 221, 0.15) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .hero-content-wrapper {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+        }
+
+        .hero-header-minimal {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+        }
+
+        .hero-tag-minimal {
+            background: rgba(157, 78, 221, 0.1);
+            color: var(--accent);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            margin-bottom: 40px;
+            border: 1px solid var(--accent);
+            display: inline-block;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .hero-title-dramatic {
+            font-size: 0;
+            margin: 0 0 25px 0;
+            line-height: 1.1;
+        }
+
+        .dramatic-line {
+            display: block;
+            font-size: 4.5rem;
+            font-weight: 400;
+            color: white;
+            letter-spacing: -0.03em;
+            margin-bottom: 5px;
+        }
+
+        .dramatic-highlight {
+            display: block;
+            font-size: 5.5rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--accent), #ff006e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.03em;
+        }
+
+        .hero-tagline {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin: 35px 0 40px 0;
+            max-width: 700px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .hero-divider {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            margin: 30px 0;
+            box-shadow: 0 0 20px rgba(157, 78, 221, 0.3);
+        }
+
+        /* --- CARDS GRID --- */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid #222;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px var(--accent-glow);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            font-size: 1.25rem;
+        }
+
+        .card p {
+            margin-bottom: 0;
+        }
+
+        /* --- TIMELINE / STEPS --- */
+        .timeline {
+            position: relative;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(157, 78, 221, 0.1);
+        }
+
+        .timeline-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .timeline-number {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--accent);
+            min-width: 60px;
+        }
+
+        .timeline-content h4 {
+            color: white;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .timeline-content p {
+            margin-bottom: 0;
+            font-size: 0.95rem;
+        }
+
+        /* --- WORKS SECTION --- */
+        .works-section {
+            background: linear-gradient(135deg, rgba(157, 78, 221, 0.08) 0%, rgba(157, 78, 221, 0.02) 100%);
+            border: 1px solid rgba(157, 78, 221, 0.3);
+            padding: 40px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+        }
+
+        .works-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .works-item {
+            background: var(--card-bg);
+            border: 1px solid rgba(157, 78, 221, 0.2);
+            padding: 25px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .works-item:hover {
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px var(--accent-glow);
+        }
+
+        .works-item h4 {
+            color: var(--accent);
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .works-item p {
+            margin-bottom: 0;
+            font-size: 0.9rem;
+        }
+
+        /* --- WARNING SECTION --- */
+        .warning-section {
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.08) 0%, rgba(157, 78, 221, 0.04) 100%);
+            border: 2px solid rgba(255, 0, 110, 0.3);
+            padding: 40px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+        }
+
+        .warning-section h3 {
+            color: #ff006e;
+            margin-bottom: 25px;
+        }
+
+        /* --- CODE BLOCK --- */
+        .code-block {
+            background: var(--card-bg);
+            border: 1px solid rgba(157, 78, 221, 0.2);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            overflow-x: auto;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        /* --- CONCLUSION BOX --- */
+        .conclusion-box {
+            background: linear-gradient(135deg, rgba(157, 78, 221, 0.15) 0%, rgba(157, 78, 221, 0.05) 100%);
+            border: 2px solid rgba(157, 78, 221, 0.3);
+            padding: 50px 40px;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .conclusion-box h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .conclusion-box ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .conclusion-box li {
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .conclusion-box li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 50px 0;
+            background: linear-gradient(to top, #1a0b2e, var(--bg-color));
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.8rem; }
+            section { padding: 50px 0; }
+            
+            .dramatic-line {
+                font-size: 3rem;
+            }
+
+            .dramatic-highlight {
+                font-size: 3.5rem;
+            }
+
+            .hero-fullwidth {
+                min-height: auto;
+                padding: 80px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section id="hero" class="hero-fullwidth">
+        <div class="hero-background"></div>
+        <div class="hero-content-wrapper">
+            <div class="container">
+                <header class="hero-header-minimal">
+                    <div class="hero-tag-minimal">@voss.kres</div>
+                    
+                    <h1 class="hero-title-dramatic">
+                        <span class="dramatic-line">Регистрация и</span>
+                        <span class="dramatic-highlight">Настройка Fanvue</span>
+                    </h1>
+
+                    <p class="hero-tagline">Пошаговое руководство по созданию аккаунта креатора на Fanvue с нуля</p>
+
+                    <div class="hero-divider"></div>
+                </header>
+            </div>
+        </div>
+    </section>
+
+    <section id="overview">
+        <div class="container">
+            <h2>Что нужно сделать</h2>
+            
+            <div class="grid-container">
+                <div class="card">
+                    <h3>01. Создание аккаунта</h3>
+                    <p>Быстрая регистрация через Google. Всё просто и понятно.</p>
+                </div>
+                <div class="card">
+                    <h3>02. Настройка профиля</h3>
+                    <p>Оформление и персонализация вашего аккаунта. Важны детали.</p>
+                </div>
+                <div class="card">
+                    <h3>03. Верификация</h3>
+                    <p>Подтверждение статуса креатора. Это быстрая процедура.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="account-creation">
+        <div class="container">
+            <h2>Как создать аккаунт Fanvue</h2>
+            <p>Это займёт максимум 5 минут. Следуй пошагово:</p>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-number">01</div>
+                    <div class="timeline-content">
+                        <h4>Поиск платформы</h4>
+                        <p>Открой браузер и вбей в поиск: <span class="highlight">Fanvue</span></p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">02</div>
+                    <div class="timeline-content">
+                        <h4>Переход на сайт</h4>
+                        <p>Перейди по первой ссылке: <span style="color: var(--accent);">https://fanvue.com</span></p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">03</div>
+                    <div class="timeline-content">
+                        <h4>Нажми Sign Up</h4>
+                        <p>Найди и нажми на кнопку <span class="highlight">Sign Up</span> на главной странице</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">04</div>
+                    <div class="timeline-content">
+                        <h4>Обновление страницы</h4>
+                        <p>Страница может обновиться — это совершенно нормально</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">05</div>
+                    <div class="timeline-content">
+                        <h4>Авторизация через Google</h4>
+                        <p>Выбери <span class="highlight">Continue with Google</span> и тебя сразу авторизует</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">06</div>
+                    <div class="timeline-content">
+                        <h4>Отметь, что ты AI-модель</h4>
+                        <p>При регистрации выбери опцию, что ты — <span class="highlight">AI-модель</span>. Там будет соответствующий пункт — обязательно его отметь!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="border: 2px solid var(--accent);">
+                <h3 style="color: var(--accent); margin-bottom: 15px;">✓ Важно</h3>
+                <p style="margin-bottom: 0;">На этом этапе система спросит, кто ты. Обязательно выбери опцию AI-модель. Это важно для правильной настройки аккаунта.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="creator-activation">
+        <div class="container">
+            <h2>Как активировать профиль креатора</h2>
+            <p>После входа ты увидишь экран с несколькими вариантами. Вот что нужно делать:</p>
+
+            <div class="works-section">
+                <h3 style="color: white; margin-bottom: 30px; border: none; padding-left: 0; text-align: center;">Два варианта на экране</h3>
+                <div class="works-items">
+                    <div class="works-item">
+                        <h4>Discover Creators</h4>
+                        <p>Это для просмотра других креаторов. Тебе это не нужно на этом этапе.</p>
+                    </div>
+
+                    <div class="works-item">
+                        <h4>Become a Creator</h4>
+                        <p>Это то, что нужно! Нажми на эту кнопку и начинай процесс верификации</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline" style="margin-top: 40px;">
+                <div class="timeline-item">
+                    <div class="timeline-number">1</div>
+                    <div class="timeline-content">
+                        <h4>Загрузить фото документа</h4>
+                        <p>Паспорт, ID или права водителя. Нужно один из этих документов.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">2</div>
+                    <div class="timeline-content">
+                        <h4>Пройти проверку</h4>
+                        <p>Капча «Я не робот» — стандартная проверка. Просто пройди её.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">3</div>
+                    <div class="timeline-content">
+                        <h4>Подождать одобрения</h4>
+                        <p>Система проверяет документ. Обычно это занимает от нескольких минут до нескольких часов.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">4</div>
+                    <div class="timeline-content">
+                        <h4>Готово!</h4>
+                        <p>После успешной проверки ты полноценный креатор на Fanvue и можешь начинать зарабатывать.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Документы для верификации</h3>
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li style="color: var(--text-muted); margin-bottom: 15px; padding-left: 25px; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--accent); font-weight: bold;">•</span>
+                        Паспорт (самый надёжный вариант)
+                    </li>
+                    <li style="color: var(--text-muted); margin-bottom: 15px; padding-left: 25px; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--accent); font-weight: bold;">•</span>
+                        ID (национальное удостоверение личности)
+                    </li>
+                    <li style="color: var(--text-muted); padding-left: 25px; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--accent); font-weight: bold;">•</span>
+                        Права водителя
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="profile-setup">
+        <div class="container">
+            <h2>Первичная настройка профиля</h2>
+            <p>Теперь настрой внешний вид аккаунта. Это очень важно для привлечения фанатов:</p>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-number">1</div>
+                    <div class="timeline-content">
+                        <h4>Перейди в профиль</h4>
+                        <p>Нажми на иконку профиля в верхнем правом углу</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">2</div>
+                    <div class="timeline-content">
+                        <h4>Найди Настройки</h4>
+                        <p>Зайди в раздел <span class="highlight">Profile Info</span> или <span class="highlight">Settings</span></p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">3</div>
+                    <div class="timeline-content">
+                        <h4>Заполни информацию</h4>
+                        <p>Добавь все необходимые данные о профиле. Это займёт 10-15 минут.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="works-section" style="margin-top: 40px;">
+                <h3 style="color: white; margin-bottom: 30px; border: none; padding-left: 0; text-align: center;">Что нужно заполнить</h3>
+                <div class="works-items">
+                    <div class="works-item">
+                        <h4>Имя и Username</h4>
+                        <p>Выбери запоминающееся имя. Не слишком сложное, лёгкое для произношения.</p>
+                    </div>
+
+                    <div class="works-item">
+                        <h4>Краткое BIO</h4>
+                        <p>Обязательно указать, что ты — AI-модель. Это критически важно.</p>
+                    </div>
+
+                    <div class="works-item">
+                        <h4>Локация</h4>
+                        <p>По желанию. Можешь указать город или страну, а можешь оставить пусто.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="visual-design">
+        <div class="container">
+            <h2>Визуальное оформление</h2>
+            
+            <div class="works-section">
+                <h3 style="color: white; margin-bottom: 30px; border: none; padding-left: 0; text-align: center;">Аватарка и Обложка</h3>
+                <div class="works-items">
+                    <div class="works-item">
+                        <h4>Яркая аватарка</h4>
+                        <p>Лицо, лёгкая улыбка, без агрессии. Это первое, что видят люди.</p>
+                    </div>
+
+                    <div class="works-item">
+                        <h4>Обложка профиля</h4>
+                        <p>Можешь загрузить 3-4 фото модели и оформить как стильный коллаж</p>
+                    </div>
+
+                    <div class="works-item">
+                        <h4>Текст на обложке</h4>
+                        <p>Часто на обложке пишут имя модели или девиз. Это привлекает внимание.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="bio-important">
+        <div class="container">
+            <h2>Самое важное: BIO с AI-дисклеймером</h2>
+            
+            <div class="warning-section">
+                <h3>⚠️ Критически важно</h3>
+                <p style="margin-bottom: 20px;">В BIO ОБЯЗАТЕЛЬНО укажи, что ты AI-модель. Это нужно, чтобы избежать жалоб, недопонимания и блокировок.</p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                    <div>
+                        <h4 style="color: #ff006e; margin-bottom: 15px;">❌ Нельзя</h4>
+                        <p style="color: var(--text-muted); margin-bottom: 0;">Вводить людей в заблуждение, будто ты реальный человек. Это приведёт к блокировке.</p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--accent); margin-bottom: 15px;">✓ Нужно</h4>
+                        <p style="color: var(--text-muted); margin-bottom: 0;">Создать образ цифрового персонажа, созданного для удовольствия, фантазии и общения.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="border: 1px solid var(--accent); margin-top: 40px;">
+                <h3 style="color: var(--accent); margin-bottom: 15px;">Как писать BIO</h3>
+                <p style="margin-bottom: 20px;">Не просто напиши "я нейросеть" или "я AI". Это скучно и убивает вайб.</p>
+                <p style="color: white; font-weight: 600; margin-bottom: 0;">Вместо этого создай образ и вставь дисклеймер ниже:</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="bio-example">
+        <div class="container">
+            <h2>Пример BIO (адаптированный)</h2>
+            
+            <div class="code-block">Just a Paris morning soul ☕
+
+Sipping coffee & chasing soft sunlight ✨
+
+Here to share my secret side - only for your eyes 👀
+
+Let's keep it sweet & private 💕
+
+---
+
+Disclaimer: All content is private. I'm afraid that sharing without my permission or management (MC Model Management) is prohibited and will result in further action. Redistribution, reproduction, or screenshotting of any material is strictly prohibited. All interactions are for fun, some content is enhanced for better quality or location via AI-generated technologies. By subscribing, you agree to enjoy responsibly.</div>
+
+            <div class="card" style="border: 1px solid var(--accent); margin-top: 40px;">
+                <h3 style="color: var(--accent); margin-bottom: 15px;">Как адаптировать под себя</h3>
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li style="color: var(--text-muted); margin-bottom: 15px; padding-left: 25px; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--accent); font-weight: bold;">1</span>
+                        Придумай своё BIO с вайбом твоей модели
+                    </li>
+                    <li style="color: var(--text-muted); margin-bottom: 15px; padding-left: 25px; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--accent); font-weight: bold;">2</span>
+                        Добавь 1-2 фразы о себе и своей сути
+                    </li>
+                    <li style="color: var(--text-muted); padding-left: 25px; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--accent); font-weight: bold;">3</span>
+                        Вставь дисклеймер ниже (или адаптированный вариант)
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="emotional-connection">
+        <div class="container">
+            <h2>Три столпа успешного профиля</h2>
+            
+            <div class="grid-container">
+                <div class="card">
+                    <h3>Эмоциональная связь</h3>
+                    <p>Создай тёплую атмосферу и личную связь с аудиторией. Люди должны чувствовать, что ты доступна и интересна.</p>
+                </div>
+                <div class="card">
+                    <h3>Уникальность</h3>
+                    <p>Подчеркни свою особенность как цифровой музы. Что делает твою модель особенной? Чем она отличается?</p>
+                </div>
+                <div class="card">
+                    <h3>Эксклюзивность</h3>
+                    <p>Намекни на особый контент для подписчиков. Люди должны чувствовать, что они получат доступ к чему-то особенному.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="conclusion">
+        <div class="container">
+            <div class="conclusion-box">
+                <h3>Профиль готов</h3>
+                <ul>
+                    <li>Аккаунт создан и верифицирован</li>
+                    <li>Профиль красиво оформлен</li>
+                    <li>BIO содержит важный дисклеймер</li>
+                    <li>Визуальная идентичность чёткая</li>
+                </ul>
+                <p style="margin-top: 40px; font-size: 1rem; color: var(--text-muted);"><strong style="color: white;">Теперь можешь начинать привлекать первых фанатов и зарабатывать деньги.</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <h2 style="border:none; margin-bottom: 10px;">Профиль — это твоё лицо</h2>
+            <p>От качества оформления зависит, сколько людей захочет подписаться и заинтересоваться твоей моделью.</p>
+            <p style="color: white; font-weight: bold;">Сделай профиль красивым, честным и привлекательным.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

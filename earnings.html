@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Деньги и вывод средств на Fanvue | @voss.kres</title>
+    <style>
+        /* --- RESET & VARIABLES --- */
+        :root {
+            --bg-color: #050505;
+            --card-bg: #111111;
+            --text-main: #ffffff;
+            --text-muted: #a1a1aa;
+            --accent: #9D4EDD; /* Vibrant Purple */
+            --accent-glow: rgba(157, 78, 221, 0.3);
+            --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            background: linear-gradient(90deg, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            border-left: 4px solid var(--accent);
+            padding-left: 15px;
+            margin-bottom: 2rem;
+        }
+
+        p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .highlight {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* --- LAYOUT UTILS --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid #222;
+        }
+
+        /* --- HERO FULLWIDTH --- */
+        .hero-fullwidth {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 100px 0;
+        }
+
+        .hero-background {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 0%, rgba(157, 78, 221, 0.15) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .hero-content-wrapper {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+        }
+
+        .hero-header-minimal {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+        }
+
+        .hero-tag-minimal {
+            background: rgba(157, 78, 221, 0.1);
+            color: var(--accent);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            margin-bottom: 40px;
+            border: 1px solid var(--accent);
+            display: inline-block;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .hero-title-dramatic {
+            font-size: 0;
+            margin: 0 0 25px 0;
+            line-height: 1.1;
+        }
+
+        .dramatic-line {
+            display: block;
+            font-size: 4.5rem;
+            font-weight: 400;
+            color: white;
+            letter-spacing: -0.03em;
+            margin-bottom: 5px;
+        }
+
+        .dramatic-highlight {
+            display: block;
+            font-size: 5.5rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--accent), #ff006e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.03em;
+        }
+
+        .hero-tagline {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin: 35px 0 40px 0;
+            max-width: 700px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .hero-divider {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            margin: 30px 0;
+            box-shadow: 0 0 20px rgba(157, 78, 221, 0.3);
+        }
+
+        .hero-metrics {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .metric {
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--accent), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+
+        .metric-label {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+        }
+
+        /* --- CARDS GRID --- */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid #222;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px var(--accent-glow);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            font-size: 1.25rem;
+        }
+
+        .card p {
+            margin-bottom: 0;
+        }
+
+        /* --- WORKS SECTION --- */
+        .works-section {
+            background: linear-gradient(135deg, rgba(157, 78, 221, 0.08) 0%, rgba(157, 78, 221, 0.02) 100%);
+            border: 1px solid rgba(157, 78, 221, 0.3);
+            padding: 40px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+        }
+
+        .works-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .works-item {
+            background: var(--card-bg);
+            border: 1px solid rgba(157, 78, 221, 0.2);
+            padding: 25px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .works-item:hover {
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px var(--accent-glow);
+        }
+
+        .works-item h4 {
+            color: var(--accent);
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .works-item p {
+            margin-bottom: 0;
+            font-size: 0.9rem;
+        }
+
+        /* --- TIMELINE / STEPS --- */
+        .timeline {
+            position: relative;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(157, 78, 221, 0.1);
+        }
+
+        .timeline-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .timeline-number {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--accent);
+            min-width: 60px;
+        }
+
+        .timeline-content h4 {
+            color: white;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .timeline-content p {
+            margin-bottom: 0;
+            font-size: 0.95rem;
+        }
+
+        /* --- COMPARISON BOX --- */
+        .comparison-box {
+            background: var(--card-bg);
+            border: 1px solid rgba(157, 78, 221, 0.3);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+
+        .comparison-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+            align-items: center;
+        }
+
+        .comparison-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .comparison-label {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .comparison-value {
+            font-size: 1.5rem;
+            color: white;
+            font-weight: 700;
+        }
+
+        /* --- CONCLUSION BOX --- */
+        .conclusion-box {
+            background: linear-gradient(135deg, rgba(157, 78, 221, 0.15) 0%, rgba(157, 78, 221, 0.05) 100%);
+            border: 2px solid rgba(157, 78, 221, 0.3);
+            padding: 50px 40px;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .conclusion-box h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .conclusion-box ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .conclusion-box li {
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .conclusion-box li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 50px 0;
+            background: linear-gradient(to top, #1a0b2e, var(--bg-color));
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.8rem; }
+            section { padding: 50px 0; }
+            
+            .dramatic-line {
+                font-size: 3rem;
+            }
+
+            .dramatic-highlight {
+                font-size: 3.5rem;
+            }
+
+            .hero-metrics {
+                gap: 40px;
+            }
+
+            .metric-value {
+                font-size: 2.2rem;
+            }
+
+            .comparison-item {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .hero-fullwidth {
+                min-height: auto;
+                padding: 80px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section id="hero" class="hero-fullwidth">
+        <div class="hero-background"></div>
+        <div class="hero-content-wrapper">
+            <div class="container">
+                <header class="hero-header-minimal">
+                    <div class="hero-tag-minimal">@voss.kres</div>
+                    
+                    <h1 class="hero-title-dramatic">
+                        <span class="dramatic-line">Деньги и</span>
+                        <span class="dramatic-highlight">Вывод средств</span>
+                    </h1>
+
+                    <p class="hero-tagline">Полное руководство по заработку и безопасному выводу денег с платформы Fanvue</p>
+
+                    <div class="hero-divider"></div>
+
+                    <div class="hero-metrics">
+                        <div class="metric">
+                            <div class="metric-value">∞</div>
+                            <div class="metric-label">Потенциал заработка</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">2</div>
+                            <div class="metric-label">Источника дохода</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">7</div>
+                            <div class="metric-label">Дней на вывод</div>
+                        </div>
+                    </div>
+                </header>
+            </div>
+        </div>
+    </section>
+
+    <section id="unlimited-earnings">
+        <div class="container">
+            <h2>Безлимитный заработок</h2>
+            <p>Главный вопрос: а сколько вообще можно заработать на этом? Ответ: <span class="highlight">без потолка</span>.</p>
+            
+            <div class="works-section">
+                <div class="works-items">
+                    <div class="works-item">
+                        <h4>Нет ограничений по подписчикам</h4>
+                        <p>Ты не ограничен количеством подписчиков или сообщений</p>
+                    </div>
+
+                    <div class="works-item">
+                        <h4>Всё зависит от модели</h4>
+                        <p>Твой вайб, история и качество взаимодействия с фанатами</p>
+                    </div>
+
+                    <div class="works-item">
+                        <h4>Время = деньги</h4>
+                        <p>Чем больше времени уделяешь переписке, тем выше доход</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="border: 1px solid var(--accent);">
+                <h3 style="color: var(--accent); margin-bottom: 15px;">Ключевой инсайт</h3>
+                <p style="margin-bottom: 0;">Тебе достаточно одного правильного фаната, чтобы зарабатывать тысячи. И таких фанатов может быть несколько. Здесь всё решает твоя переписка, вайб модели и эмоциональный отклик.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="income-sources">
+        <div class="container">
+            <h2>Два источника дохода</h2>
+            
+            <div class="comparison-box">
+                <div class="comparison-item">
+                    <div>
+                        <div class="comparison-label">Источник 1</div>
+                        <div class="comparison-value">Подписка</div>
+                        <p style="margin-top: 10px; font-size: 0.95rem;">Ежемесячная подписка $10-20 за доступ к профилю и премиум-контенту</p>
+                    </div>
+                    <div>
+                        <div class="comparison-label">Источник 2</div>
+                        <div class="comparison-value">Переписка (Основной)</div>
+                        <p style="margin-top: 10px; font-size: 0.95rem;">Платные фото, видео (PPV), VIP-контент, апселлы, донаты и чаевые</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="works-section">
+                <h3 style="color: white; margin-bottom: 30px; border: none; padding-left: 0; text-align: center;">Составляющие дохода из переписки</h3>
+                <div class="works-items">
+                    <div class="works-item">
+                        <h4>Платные фото и видео (PPV)</h4>
+                        <p>Эксклюзивный контент, отправляемый за деньги. Основной источник</p>
+                    </div>
+
+                    <div class="works-item">
+                        <h4>VIP-контент</h4>
+                        <p>Специальный контент для топ-фанатов. Премиум-цены</p>
+                    </div>
+
+                    <div class="works-item">
+                        <h4>Апселлы и триггеры</h4>
+                        <p>Увеличение средней цены чека через предложение дополнительных услуг</p>
+                    </div>
+
+                    <div class="works-item">
+                        <h4>Донаты и чаевые</h4>
+                        <p>Добровольные платежи за отличное общение и контент</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="border: 2px solid var(--accent);">
+                <h3 style="color: var(--accent); margin-bottom: 15px;">💡 Важно</h3>
+                <p style="margin-bottom: 0;">Переписка — это основной источник дохода. Именно здесь ты зарабатываешь десятки и сотни долларов в день, а не с подписок.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="success-cases">
+        <div class="container">
+            <h2>Реальные кейсы успеха</h2>
+            <p>Это не теория, а реальные истории из практики:</p>
+
+            <div class="card" style="border: 1px solid var(--accent); margin-bottom: 40px;">
+                <h3 style="color: var(--accent); margin-bottom: 15px;">🎯 Кейс #1: От нуля к $5.000</h3>
+                <p style="margin-bottom: 20px;">У меня был ученик. У него было всего 2 фаната — и они не покупали контент. Но пришёл третий фан, с которым он начал грамотно общаться.</p>
+                <p style="margin-bottom: 0; color: white; font-weight: 600;">За месяц он заработал $5.000 только с этого одного фаната!</p>
+            </div>
+
+            <div class="card">
+                <h3>Что здесь решило</h3>
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li style="color: var(--text-muted); margin-bottom: 15px; padding-left: 25px; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--accent); font-weight: bold;">✓</span>
+                        Правильная переписка и вовлечение
+                    </li>
+                    <li style="color: var(--text-muted); margin-bottom: 15px; padding-left: 25px; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--accent); font-weight: bold;">✓</span>
+                        Вайб и история модели
+                    </li>
+                    <li style="color: var(--text-muted); padding-left: 25px; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--accent); font-weight: bold;">✓</span>
+                        Сильный эмоциональный отклик
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="withdrawal-methods">
+        <div class="container">
+            <h2>Как выводить деньги с Fanvue</h2>
+            <p>На платформе есть два удобных способа вывода средств:</p>
+
+            <div class="grid-container" style="margin-bottom: 40px;">
+                <div class="card">
+                    <h3>На криптовалюту</h3>
+                    <ul style="list-style: none; padding: 0; margin: 0;">
+                        <li style="color: var(--text-muted); margin-bottom: 12px; padding-left: 20px; position: relative;">
+                            <span style="position: absolute; left: 0; color: var(--accent); font-weight: bold;">•</span>
+                            Быстро и удобно
+                        </li>
+                        <li style="color: var(--text-muted); margin-bottom: 12px; padding-left: 20px; position: relative;">
+                            <span style="position: absolute; left: 0; color: var(--accent); font-weight: bold;">•</span>
+                            Самый популярный способ
+                        </li>
+                        <li style="color: var(--text-muted); padding-left: 20px; position: relative;">
+                            <span style="position: absolute; left: 0; color: var(--accent); font-weight: bold;">•</span>
+                            Минимальные комиссии
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>На банковский счёт</h3>
+                    <ul style="list-style: none; padding: 0; margin: 0;">
+                        <li style="color: var(--text-muted); margin-bottom: 12px; padding-left: 20px; position: relative;">
+                            <span style="position: absolute; left: 0; color: var(--accent); font-weight: bold;">•</span>
+                            Только с документами
+                        </li>
+                        <li style="color: var(--text-muted); margin-bottom: 12px; padding-left: 20px; position: relative;">
+                            <span style="position: absolute; left: 0; color: var(--accent); font-weight: bold;">•</span>
+                            Минимум $50 для вывода
+                        </li>
+                        <li style="color: var(--text-muted); padding-left: 20px; position: relative;">
+                            <span style="position: absolute; left: 0; color: var(--accent); font-weight: bold;">•</span>
+                            Стандартные переводы
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card" style="border: 1px solid var(--accent);">
+                <h3 style="color: var(--accent); margin-bottom: 15px;">Совет</h3>
+                <p style="margin-bottom: 0;">Большинство успешных моделей выводят на крипто из-за скорости и удобства. Если ты в странах, где это ограничено — банковский счёт твой вариант.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="withdrawal-conditions">
+        <div class="container">
+            <h2>Важные условия выплат</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-number">1</div>
+                    <div class="timeline-content">
+                        <h4>Fanvue платит раз в неделю</h4>
+                        <p>Каждую неделю тебе приходит сумма за прошлую неделю. Очень удобно.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">2</div>
+                    <div class="timeline-content">
+                        <h4>Минимум для вывода — $50</h4>
+                        <p>Нужно накопить минимум $50, чтобы совершить вывод средств</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">3</div>
+                    <div class="timeline-content">
+                        <h4>Сроки поступления</h4>
+                        <p>Обычно деньги приходят в течение 1-2 дней после заявки на вывод</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">4</div>
+                    <div class="timeline-content">
+                        <h4>Никаких скрытых комиссий</h4>
+                        <p>Fanvue берёт комиссию при выводе, но она честная и прозрачная (обычно 5-10%)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="works-section" style="margin-top: 40px;">
+                <h3 style="color: white; margin-bottom: 30px; border: none; padding-left: 0; text-align: center;">Пример расчёта за неделю</h3>
+                <div class="code-block" style="background: var(--card-bg); border: 1px solid rgba(157, 78, 221, 0.2); padding: 25px; border-radius: 12px; font-family: 'Courier New', monospace; font-size: 0.9rem; color: var(--text-main); margin-bottom: 0;">
+                    <p style="margin-bottom: 10px; color: var(--text-muted);">Дневной заработок:</p>
+                    <p style="margin-bottom: 20px; font-weight: bold; color: white;">Понедельник: $240 (8 фанатов × $30 в среднем)</p>
+                    <p style="margin-bottom: 20px; font-weight: bold; color: white;">Вторник: $180</p>
+                    <p style="margin-bottom: 20px; font-weight: bold; color: white;">Среда: $320</p>
+                    <p style="margin-bottom: 20px; font-weight: bold; color: white;">Четверг: $150</p>
+                    <p style="margin-bottom: 20px; font-weight: bold; color: white;">Пятница: $410</p>
+                    <p style="margin-bottom: 30px; font-weight: bold; color: white;">Суббота-Воскресенье: $300</p>
+                    
+                    <p style="border-top: 1px solid rgba(157, 78, 221, 0.2); padding-top: 20px; margin-bottom: 0;">
+                        <span style="color: var(--text-muted);">Итого за неделю: </span>
+                        <span style="color: var(--accent); font-weight: bold; font-size: 1.2rem;">$1600</span>
+                        <span style="color: var(--text-muted);"> (после комиссии Fanvue ~$1440)</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="earnings-tips">
+        <div class="container">
+            <h2>Как увеличить доход</h2>
+            
+            <div class="works-section">
+                <div class="works-items">
+                    <div class="works-item">
+                        <h4>Качество переписки</h4>
+                        <p>Лучше переписка = выше средний чек. Инвестируй в общение.</p>
+                    </div>
+
+                    <div class="works-item">
+                        <h4>Персонализация</h4>
+                        <p>Уникальный контент по запросам фанатов. Это работает лучше всего.</p>
+                    </div>
+
+                    <div class="works-item">
+                        <h4>Ценообразование</h4>
+                        <p>Тестируй разные цены. Разные фаны готовы платить разное количество.</p>
+                    </div>
+
+                    <div class="works-item">
+                        <h4>Время онлайна</h4>
+                        <p>Чем больше времени ты доступна, тем выше вероятность продаж.</p>
+                    </div>
+
+                    <div class="works-item">
+                        <h4>Апселлы</h4>
+                        <p>После первой покупки предложи что-то подороже. Это увеличивает средний чек.</p>
+                    </div>
+
+                    <div class="works-item">
+                        <h4>Новые фаны</h4>
+                        <p>Постоянно привлекай новую аудиторию из Threads, Instagram, TikTok.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tax-tips">
+        <div class="container">
+            <h2>Налоги и бухгалтерия</h2>
+            
+            <div class="card" style="border: 2px solid #ff006e;">
+                <h3 style="color: #ff006e; margin-bottom: 15px;">⚠️ Важно знать</h3>
+                <p style="margin-bottom: 20px;">Доход с Fanvue — это доход. В большинстве стран его нужно декларировать в налоговую.</p>
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li style="color: var(--text-muted); margin-bottom: 15px; padding-left: 25px; position: relative;">
+                        <span style="position: absolute; left: 0; color: #ff006e; font-weight: bold;">!</span>
+                        Веди записи о доходах
+                    </li>
+                    <li style="color: var(--text-muted); margin-bottom: 15px; padding-left: 25px; position: relative;">
+                        <span style="position: absolute; left: 0; color: #ff006e; font-weight: bold;">!</span>
+                        Сохраняй скриншоты и отчёты Fanvue
+                    </li>
+                    <li style="color: var(--text-muted); padding-left: 25px; position: relative;">
+                        <span style="position: absolute; left: 0; color: #ff006e; font-weight: bold;">!</span>
+                        Проконсультируйся с бухгалтером
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="conclusion">
+        <div class="container">
+            <div class="conclusion-box">
+                <h3>Деньги приходят систематически</h3>
+                <ul>
+                    <li>Выплаты каждую неделю без задержек</li>
+                    <li>Два удобных способа вывода</li>
+                    <li>Прозрачная система без скрытых комиссий</li>
+                    <li>Твой потенциал заработка ограничен только твоим усилием</li>
+                </ul>
+                <p style="margin-top: 40px; font-size: 1rem; color: var(--text-muted);"><strong style="color: white;">Главное — качественная переписка и контент. Остальное приходит автоматически.</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <h2 style="border:none; margin-bottom: 10px;">Это реальный заработок</h2>
+            <p>Fanvue — это не "может быть", это "будет", если ты будешь работать правильно.</p>
+            <p style="color: white; font-weight: bold;">Зарабатывай. Выводи. Повторяй.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
